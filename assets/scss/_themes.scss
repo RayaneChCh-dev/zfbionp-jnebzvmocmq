@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+:root {
+  --primary-color: #{$primary-color};
+  --secondary-color: #{$secondary-color};
+  --text-light: #{$text-light};
+  --transition-speed: #{$transition-speed};
+}
+
+.theme-blue {
+  --primary-color: #{$blue-primary};
+  --secondary-color: #{$blue-secondary};
+}
+
+.theme-green {
+  --primary-color: #{$green-primary};
+  --secondary-color: #{$green-secondary};
+}

@@ -1,0 +1,45 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.theme-switcher {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: $spacing-sm $spacing-xs;
+  border-radius: 0 12px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  z-index: 500;
+  opacity: 0;
+  animation: slideInLeft 0.8s $transition-ease 0.5s forwards;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid white;
+  cursor: pointer;
+  @include transition();
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+  }
+
+  &.pink {
+    background-color: $primary-color;
+  }
+
+  &.blue {
+    background-color: $blue-primary;
+  }
+
+  &.green {
+    background-color: $green-primary;
+  }
+}

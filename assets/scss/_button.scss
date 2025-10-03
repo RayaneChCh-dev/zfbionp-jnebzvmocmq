@@ -1,0 +1,6 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.shop-now-btn {
+  @include button-style($primary-color);
+}

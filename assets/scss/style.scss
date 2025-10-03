@@ -1,0 +1,14 @@
+// Import partials with modern @use syntax - MUST be first
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'reset';
+@use 'themes';
+@use 'animations';
+@use 'header';
+@use 'navigation';
+@use 'button';
+@use 'theme-switcher';
+@use 'chatbot';
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap');

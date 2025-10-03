@@ -1,0 +1,25 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  position: relative;
+  z-index: 1000;
+
+  @include desktop {
+    padding: $spacing-lg $spacing-xl;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  &-image {
+    max-width: 200px;
+    height: auto;
+  }
+}

@@ -1,0 +1,59 @@
+@use 'variables' as *;
+
+// Mixin pour les transitions
+@mixin transition($property: all, $duration: $transition-speed, $timing: $transition-ease) {
+  transition: $property $duration $timing;
+}
+
+// Mixin pour flexbox center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Mixin pour les boutons
+@mixin button-style($bg-color, $text-color: white) {
+  display: inline-block;
+  padding: $spacing-sm $spacing-xl;
+  background-color: $bg-color;
+  color: $text-color;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-medium;
+  border: 2px solid $bg-color;
+  @include transition();
+
+  &:hover {
+    background-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba($bg-color, 0.3);
+  }
+}
+
+// Mixin pour les animations
+@mixin fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s $transition-ease forwards;
+}
+
+// Media queries
+@mixin mobile {
+  @media (max-width: #{$mobile - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $mobile) and (max-width: #{$tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
