@@ -551,6 +551,14 @@ main {
   text-align: right;
 }
 
+.chatbot-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 0.8rem;
+  object-fit: cover;
+}
+
 .chatbot-input {
   display: flex;
   padding: 1rem;
