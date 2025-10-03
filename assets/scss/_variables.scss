@@ -1,22 +1,18 @@
-// Couleurs principales
 $primary-color: #D9708D;
 $secondary-color: #59374F;
 $text-light: #ffffff;
 
-// Couleurs alternatives (thèmes)
 $blue-primary: #70B8D9;
 $blue-secondary: #374F59;
 $green-primary: #70D990;
 $green-secondary: #37594F;
 
-// Typographie
 $font-family: "Josefin Sans", sans-serif;
 $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
 
-// Tailles de police
 $font-size-small: 0.95rem;
 $font-size-base: 1rem;
 $font-size-medium: 1.1rem;
@@ -26,18 +22,15 @@ $font-size-2xl: 2.5rem;
 $font-size-3xl: 3.5rem;
 $font-size-4xl: 4.5rem;
 
-// Espacements
 $spacing-xs: 0.5rem;
 $spacing-sm: 1rem;
 $spacing-md: 1.5rem;
 $spacing-lg: 2rem;
 $spacing-xl: 3rem;
 
-// Transitions
 $transition-speed: 0.3s;
 $transition-ease: ease-out;
 
-// Breakpoints
 $mobile: 768px;
 $tablet: 1024px;
 $desktop: 1200px;

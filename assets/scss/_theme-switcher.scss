@@ -26,20 +26,30 @@
   cursor: pointer;
   @include transition();
 
-  &:hover {
-    transform: scale(1.1);
-    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
-  }
+  &:hover { transform: scale(1.08); box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
 
-  &.pink {
-    background-color: $primary-color;
-  }
+  // existing color classes...
+  &.pink   { background-color: $primary-color; }
+  &.blue   { background-color: $blue-primary; }
+  &.green  { background-color: $green-primary; }
 
-  &.blue {
-    background-color: $blue-primary;
-  }
+  // and all extra swatches you added earlier, e.g.
+  &.light-grey   { background-color: #E0E0E0; }
+  &.purple       { background-color: #8E00A8; }
+  &.navy         { background-color: #142F4C; }
+  &.burgundy     { background-color: #6B0F24; }
+  &.cyanblue     { background-color: #003366; }
 
-  &.green {
-    background-color: $green-primary;
+  &.dark-grey    { background-color: #444444; }
+  &.dark-purple  { background-color: #5A1E74; }
+  &.deep-navy    { background-color: #0D1B40; }
+  &.dark-wine    { background-color: #5B1221; }
+  &.black-navy   { background-color: #101820; }
+  &.deep-burgundy{ background-color: #3B0D1C; }
+
+  // active state (bigger + subtle glow)
+  &.active {
+    transform: scale(1.18);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35), 0 0 8px rgba(255,255,255,0.06) inset;
   }
 }

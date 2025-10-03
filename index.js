@@ -1,14 +1,12 @@
 const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
 
-// Toggle mobile menu
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
     mobileMenu.classList.toggle('active');
     document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
 });
 
-// Close menu when clicking on a link
 const mobileLinks = mobileMenu.querySelectorAll('a');
 mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -18,31 +16,45 @@ mobileLinks.forEach(link => {
     });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const themeButtons = document.querySelectorAll('.theme-btn');
+  const body = document.body;
+  const THEME_PREFIX = 'theme-';
+  const STORAGE_KEY = 'vigilance_theme';
 
-// ========== THEME SWITCHER ==========
-const themeButtons = document.querySelectorAll('.theme-btn');
-const body = document.body;
+  const removeAllThemeClasses = () => {
+    const toRemove = [...body.classList].filter(c => c.startsWith(THEME_PREFIX));
+    toRemove.forEach(c => body.classList.remove(c));
+  };
 
-themeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const theme = btn.getAttribute('data-theme');
-        
-        // Remove all theme classes
-        body.classList.remove('theme-blue', 'theme-green');
-        
-        // Add selected theme class
-        if (theme !== 'default') {
-            body.classList.add(`theme-${theme}`);
-        }
+  const applyTheme = (theme) => {
+    removeAllThemeClasses();
 
-        // Add visual feedback
-        themeButtons.forEach(b => b.style.transform = 'scale(1)');
-        btn.style.transform = 'scale(1.2)';
+    if (theme && theme !== 'default') {
+      body.classList.add(`${THEME_PREFIX}${theme}`);
+      localStorage.setItem(STORAGE_KEY, theme);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+    themeButtons.forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-theme') === theme);
     });
+  };
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-theme');
+      applyTheme(theme);
+    });
+  });
+
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    applyTheme(saved);
+  } else {
+    themeButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-theme') === 'default'));
+  }
 });
 
-
-// ========== SCROLL ANIMATION ==========
 const observerOptions = {
     threshold: 0.2,
     rootMargin: '0px 0px -100px 0px'
@@ -55,15 +67,10 @@ const observer = new IntersectionObserver((entries) => {
         }
     });
 }, observerOptions);
-
-// Observe elements with fade-in-scroll class
 document.querySelectorAll('.fade-in-scroll').forEach(el => {
     observer.observe(el);
 });
 
-
-// ========== PARALLAX EFFECT ==========
-// Add parallax effect to watch image on scroll
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
     const watchImage = document.querySelector('.hero-image');
@@ -72,14 +79,11 @@ window.addEventListener('scroll', () => {
     }
 });
 
-
-// ========== LOADING ANIMATION ==========
 window.addEventListener('load', () => {
     document.body.style.opacity = '1';
 });
 
 
-// ========== CHATBOT FUNCTIONALITY ==========
 const chatbotBtn = document.getElementById('chatbotBtn');
 const chatbotWindow = document.getElementById('chatbotWindow');
 const chatbotClose = document.getElementById('chatbotClose');
@@ -87,7 +91,6 @@ const chatbotInput = document.getElementById('chatbotInput');
 const chatbotSend = document.getElementById('chatbotSend');
 const chatbotMessages = document.getElementById('chatbotMessages');
 
-// Toggle chatbot
 chatbotBtn.addEventListener('click', () => {
     chatbotWindow.classList.toggle('active');
     if (chatbotWindow.classList.contains('active')) {
@@ -95,34 +98,27 @@ chatbotBtn.addEventListener('click', () => {
     }
 });
 
-// Close chatbot
 chatbotClose.addEventListener('click', () => {
     chatbotWindow.classList.remove('active');
 });
 
-// Send message function
 function sendMessage() {
     const message = chatbotInput.value.trim();
     if (message === '') return;
 
-    // Add user message
     const userMsg = document.createElement('div');
     userMsg.className = 'message user';
     userMsg.textContent = message;
     chatbotMessages.appendChild(userMsg);
 
-    // Clear input
     chatbotInput.value = '';
 
-    // Scroll to bottom
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
 
-    // Simulate bot response
     setTimeout(() => {
         const botMsg = document.createElement('div');
         botMsg.className = 'message bot';
         
-        // Simple responses based on keywords
         const lowerMessage = message.toLowerCase();
         
         if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('prix')) {
@@ -150,10 +146,8 @@ function sendMessage() {
     }, 1000);
 }
 
-// Send message on button click
 chatbotSend.addEventListener('click', sendMessage);
 
-// Send message on Enter key
 chatbotInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         sendMessage();

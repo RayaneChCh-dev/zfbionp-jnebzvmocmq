@@ -7,12 +7,61 @@
   --transition-speed: #{$transition-speed};
 }
 
-.theme-blue {
-  --primary-color: #{$blue-primary};
-  --secondary-color: #{$blue-secondary};
+// Light themes
+.theme-light-grey {
+  --primary-color: #E0E0E0;
+  --secondary-color: #CFCFCF;
 }
 
-.theme-green {
-  --primary-color: #{$green-primary};
-  --secondary-color: #{$green-secondary};
+.theme-purple {
+  --primary-color: #8E00A8;
+  --secondary-color: #6A007F;
 }
+
+.theme-navy {
+  --primary-color: #142F4C;
+  --secondary-color: #0F2036;
+}
+
+.theme-burgundy {
+  --primary-color: #6B0F24;
+  --secondary-color: #4A0B19;
+}
+
+.theme-cyanblue {
+  --primary-color: #003366;
+  --secondary-color: #005580;
+}
+
+// Dark themes
+.theme-dark-grey {
+  --primary-color: #444444;
+  --secondary-color: #2A2A2A;
+}
+
+.theme-dark-purple {
+  --primary-color: #5A1E74;
+  --secondary-color: #3C144F;
+}
+
+.theme-deep-navy {
+  --primary-color: #0D1B40;
+  --secondary-color: #071229;
+}
+
+.theme-dark-wine {
+  --primary-color: #5B1221;
+  --secondary-color: #3B0D17;
+}
+
+.theme-black-navy {
+  --primary-color: #101820;
+  --secondary-color: #0A1115;
+}
+
+.theme-deep-burgundy {
+  --primary-color: #3B0D1C;
+  --secondary-color: #270813;
+}
+
+
